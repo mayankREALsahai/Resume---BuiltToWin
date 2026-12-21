@@ -1,0 +1,12 @@
+# Personal resume backups (contain PII)
+*.resume.json
+*Resume*.pdf
+*Resume*.docx
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+node_modules/

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="resumesBuiltToWin — Why Build when you can chill pill. Privacy-first, offline-ready ATS resume builder." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none';" />
+  <title>Resume - Built to Win — Why Build when you can chill pill</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="updateBanner" class="banner banner-info hidden"></div>
+  <div id="tabBanner" class="banner banner-warn hidden"></div>
+  <div id="storageBanner" class="banner banner-warn hidden"></div>
+  <div id="errorBanner" class="banner banner-error hidden"></div>
+
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-title">Resume - Built to Win</div>
+      <div class="brand-tagline">Why Build when you can chill pill</div>
+      <div id="saveStatus" class="save-status">Local &amp; private</div>
+    </div>
+
+    <div class="toolbar-actions">
+      <input id="projectNameInput" class="project-name-input" type="text" aria-label="Resume Name" />
+      <button id="newBtn" type="button">New</button>
+      <button id="uploadBtn" type="button" title="Upload the .resume.json file downloaded with your resume">Upload (.json)</button>
+      <input id="uploadInput" type="file" accept=".json,application/json" hidden />
+      <button id="undoBtn" type="button" title="Undo (Ctrl/Cmd+Z)">Undo</button>
+      <button id="redoBtn" type="button" title="Redo (Ctrl/Cmd+Shift+Z)">Redo</button>
+      <button id="clearAllBtn" type="button" class="btn-danger">Clear All</button>
+      <select id="paperSizeSelect" aria-label="Paper Size" style="width: auto;">
+        <option value="A4">A4</option>
+        <option value="LETTER">Letter</option>
+      </select>
+      <button id="toggleLayoutBtn" type="button">Full Preview</button>
+      <button id="downloadPdfBtn" type="button" class="btn-primary">Download PDF (+ JSON)</button>
+      <button id="downloadWordBtn" type="button" class="btn-primary">Download Word (+ JSON)</button>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace">
+    <section id="editorContainer" class="editor-pane" aria-label="Resume Editor"></section>
+
+    <section class="preview-pane" aria-label="Preview and Tools">
+      <div class="pane-tabs">
+        <div class="tab-group">
+          <button type="button" class="tab-btn active" data-tab="preview">Resume Preview</button>
+          <button type="button" class="tab-btn" data-tab="ats-text">ATS Text View</button>
+          <button type="button" class="tab-btn" data-tab="ats-check">ATS Checker</button>
+          <button type="button" class="tab-btn" data-tab="job-match">Job Matcher</button>
+        </div>
+        <span id="pageCountBadge" class="page-badge">1 page</span>
+      </div>
+      <div id="rightPaneContent"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Made by <strong>Mayank Sahai</strong> · GitHub: <a href="https://github.com/mayankREALsahai" target="_blank" rel="noopener noreferrer">@mayankREALsahai</a></span>
+    <span>© 2026 resumesBuiltToWin™ · 100% Client-Side &amp; Offline-Ready PWA</span>
+  </footer>
+
+  <!-- New Resume Confirmation Modal -->
+  <div id="newModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Start a New Resume?</h3>
+      <p>Starting fresh will replace your current workspace. You can undo this action or download a JSON backup first.</p>
+      <div class="modal-actions">
+        <button id="newCancelBtn" type="button">Cancel</button>
+        <button id="newDownloadFirstBtn" type="button">Download JSON First</button>
+        <button id="newConfirmBtn" type="button" class="btn-primary">Start New</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Heuristic Import Review Modal -->
+  <div id="importModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Review Imported Resume</h3>
+      <div id="importModalBody"></div>
+      <div class="modal-actions">
+        <button id="importCancelBtn" type="button">Cancel</button>
+        <button id="importConfirmBtn" type="button" class="btn-primary">Apply to Editor</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
