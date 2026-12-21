@@ -1,4 +1,4 @@
-# resumesBuiltToWin
+# Resume - BuiltToWin
 
 > **Why Build when you can chill pill**
 
