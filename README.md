@@ -31,5 +31,3 @@ npx serve .
 Then open the local URL printed in your terminal.
 
 ---
-
-Made by **Mayank Sahai** · GitHub: [@mayankREALsahai](https://github.com/mayankREALsahai) · © 2026 resumesBuiltToWin™
