@@ -30,13 +30,6 @@ npx serve .
 
 Then open the local URL printed in your terminal.
 
-## Deploy on GitHub Pages
-
-1. Push this repository to GitHub.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-4. Your PWA will be live at `https://mayankREALsahai.github.io/<repo-name>/`.
-
 ---
 
 Made by **Mayank Sahai** · GitHub: [@mayankREALsahai](https://github.com/mayankREALsahai) · © 2026 resumesBuiltToWin™
